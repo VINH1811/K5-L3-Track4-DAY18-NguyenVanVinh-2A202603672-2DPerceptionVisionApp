@@ -20,3 +20,4 @@ dataset_balo/images/
 
 # trọng số CLIP do Ultralytics/YOLO-World tự tải về (338MB)
 weights/
+dataset_balo/labels/*.cache

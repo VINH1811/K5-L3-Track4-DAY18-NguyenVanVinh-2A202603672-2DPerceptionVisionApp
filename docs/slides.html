@@ -102,7 +102,7 @@ video{width:100%;max-height:470px;border-radius:10px;background:#000}
     <div class="step"><b>2 · Tracking</b>ByteTrack gán ID cho từng người qua các frame</div><div class="arr">→</div>
     <div class="step"><b>3 · Balo</b>Cắt ảnh từng người → YOLO-World "backpack"<br><span class="mute">open-vocabulary, CLIP</span></div><div class="arr">→</div>
     <div class="step"><b>4 · Màu áo</b>YOLO26n-pose: vai + hông → vùng thân → HSV<br><span class="mute">keypoint</span></div><div class="arr">→</div>
-    <div class="step"><b>5 · Gộp & lọc</b>≥ 5 frame; balo nếu ≥ 30% frame; màu đa số; chọn frame thấy trọn người để cắt ảnh</div>
+    <div class="step"><b>5 · Gộp & lọc</b>≥ 5 frame; balo nếu thấy ≥ 0.5 giây hoặc ≥ 30% frame; màu đa số; chọn frame thấy trọn người để cắt ảnh</div>
   </div>
   <div class="grid g2">
     <div class="card"><h3>Auto-label + người soát</h3><p>YOLO26x gán nhãn nháp cho frame; YOLO-World cho vị trí box balo, chỉ giữ khi <b>khớp nhãn tay</b> và balo nằm giữa người</p></div>

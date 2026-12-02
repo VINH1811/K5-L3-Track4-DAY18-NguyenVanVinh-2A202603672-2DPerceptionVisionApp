@@ -1,0 +1,9 @@
+# ByteTrack cho camera trường: app xử lý 1/3 frame (~10 fps) nên giữ track bị mất lâu hơn (60 frame ~ 6 s)
+# để giảm việc một người bị tách thành nhiều ID khi bị che; ngưỡng mở track mới cao hơn để bớt ID rác.
+tracker_type: bytetrack
+track_high_thresh: 0.25
+track_low_thresh: 0.1
+new_track_thresh: 0.4
+track_buffer: 60
+match_thresh: 0.9
+fuse_score: True

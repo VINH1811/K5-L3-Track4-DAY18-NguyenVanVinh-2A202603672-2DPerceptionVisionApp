@@ -102,7 +102,7 @@ video{width:100%;max-height:470px;border-radius:10px;background:#000}
     <div class="step"><b>2 · Tracking</b>ByteTrack gán ID cho từng người qua các frame</div><div class="arr">→</div>
     <div class="step"><b>3 · Balo</b>Cắt ảnh từng người → YOLO-World "backpack"<br><span class="mute">open-vocabulary, CLIP</span></div><div class="arr">→</div>
     <div class="step"><b>4 · Màu áo</b>YOLO26n-pose: vai + hông → vùng thân → HSV<br><span class="mute">keypoint</span></div><div class="arr">→</div>
-    <div class="step"><b>5 · Gộp & lọc</b>≥ 3 frame; balo nếu ≥ 30% frame; màu đa số → khớp truy vấn</div>
+    <div class="step"><b>5 · Gộp & lọc</b>≥ 5 frame; balo nếu ≥ 30% frame; màu đa số; chọn frame thấy trọn người để cắt ảnh</div>
   </div>
   <div class="grid g2">
     <div class="card"><h3>Auto-label + người soát</h3><p>YOLO26x gán nhãn nháp cho frame; YOLO-World cho vị trí box balo, chỉ giữ khi <b>khớp nhãn tay</b> và balo nằm giữa người</p></div>
@@ -169,7 +169,7 @@ video{width:100%;max-height:470px;border-radius:10px;background:#000}
 <section class="slide">
   <h2>Demo <small>Sảnh giảng đường 1 (địa điểm test) · 05:00–06:00 · truy vấn --balo 1</small></h2>
   <video src="demo/demo.mp4" controls muted preload="metadata"></video>
-  <p class="mute" style="font-size:19px">Box cam = đeo balo · xanh lá = không · nhãn = ID, balo, màu áo. Kết quả: 4 người đeo balo · trang kết quả: docs/demo/index.html</p>
+  <p class="mute" style="font-size:19px">Box cam = đeo balo · xanh lá = không · nhãn = ID, balo, màu áo. Trang docs/demo/index.html: ô nhập câu tìm kiếm ("người đeo balo áo đen"), bộ đếm tăng dần theo video, ảnh trọn người ghi phút:giây</p>
 </section>
 
 <!-- 10 -->
@@ -180,7 +180,7 @@ video{width:100%;max-height:470px;border-radius:10px;background:#000}
       <ul><li>Người quay mặt về camera, ban đêm, người ở xa</li>
       <li>Túi xách, túi tote bị nhầm là balo</li>
       <li>Áo khoác ngoài, balo che lưng → sai màu áo</li>
-      <li>ByteTrack tách ID: 160 ID trong 60 giây</li>
+      <li>ByteTrack tách ID: 116 ID trong 60 giây</li>
       <li>Nhãn từ câu mô tả có nhiễu</li></ul></div>
     <div class="card"><h3>Nếu có thêm một tuần</h3>
       <ul><li>Gán lại nhãn balo bằng tay cho tập test</li>

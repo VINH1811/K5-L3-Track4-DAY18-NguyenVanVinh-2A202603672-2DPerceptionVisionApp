@@ -117,25 +117,32 @@ Các lỗi bỏ sót chủ yếu do **góc nhìn** (người quay mặt về cam
 
 Chạy `src/app.py`. Luồng xử lý trên mỗi frame (xử lý 1 frame trên 3):
 
-1. **YOLO26n tự train** (`models/final.pt`) phát hiện người, rồi **ByteTrack** gán ID cho từng người.
+1. **YOLO26n tự train** (`models/final.pt`) phát hiện người, rồi **ByteTrack** gán ID cho từng người. Cấu hình ở `src/tracker.yaml`: giữ track bị mất 60 frame để bớt tách ID khi người bị che.
 2. Mỗi người được cắt ra (mở rộng 10%) và đặt lên nền xám. **YOLO-World** chấm điểm balo; điểm ≥ ngưỡng 0.17 (`models/conf.txt`, chọn trên val) thì frame đó tính là "thấy balo".
 3. **YOLO26n-pose** cho vai + hông, từ đó đọc màu áo. Keypoint mũi, mắt, tai dùng để làm mờ đầu.
 4. **Gộp theo ID:**
-   - một người chỉ được tính khi xuất hiện ở ≥ 3 frame;
+   - một người chỉ được tính khi xuất hiện ở ≥ 5 frame;
    - "đeo balo" nếu ≥ 30% số frame thấy balo;
    - màu áo là màu xuất hiện nhiều nhất.
 
    Nhờ gộp như vậy, kết quả không nhảy theo từng frame và bù được những frame balo bị che.
-5. **Lọc theo truy vấn** và xuất kết quả:
-   - `docs/demo/index.html`: danh sách người khớp, kèm thời điểm, ảnh đã làm mờ đầu và video;
-   - `docs/demo/ket_qua.json`;
-   - `docs/demo/demo.mp4` (H.264): box màu cam là người đeo balo, xanh lá là không; nhãn trên box là ID, balo và màu áo.
+5. **Ảnh trọn người:** với mỗi ID, app chọn frame thấy trọn người để cắt ảnh. Một frame đạt khi:
+   - box không chạm mép khung;
+   - keypoint đầu, vai và cả hai mắt cá chân đều được nhận diện, mắt cá nằm ở đáy box;
+   - người đó bị người khác che dưới 25%.
 
-Demo: `docs/demo/demo.mp4`, `docs/demo/index.html`. Đoạn demo là 05:00–06:00 của video ở **Sảnh giảng đường 1** (địa điểm test), truy vấn `--balo 1`. Kết quả: app tìm ra 4 người đeo balo.
+   Ảnh được cắt từ frame sạch (chưa vẽ box), có lề, vùng cắt nới thêm theo keypoint, đầu đã làm mờ. Tên file ghi phút:giây của frame cắt, ví dụ `nguoi_19_05m02s.jpg`. ID nào không có frame đạt thì trang web ghi "chưa có frame thấy trọn người".
+6. **Trang web** `docs/demo/index.html`:
+   - **Ô nhập câu tìm kiếm** tiếng Việt, ví dụ "người đeo balo áo đen" hay "không balo, áo trắng". Trang tách câu thành điều kiện lọc (balo có / không, nhóm màu áo) và hiện ảnh những người khớp. Màu chỉ đọc sau chữ "áo", nên "balo đen" không bị hiểu thành áo đen.
+   - **Không ghi trước tổng số:** khi video phát, bộ đếm "người đang trong khung", "người đã xuất hiện" và "người khớp câu tìm" tăng dần. Ảnh người khớp hiện ra đúng lúc app phát hiện người đó; có thể chuyển sang xem kết quả của cả đoạn.
+   - Bấm vào ảnh để tua video tới thời điểm cắt ảnh.
+   - Đi kèm `docs/demo/ket_qua.json` (thuộc tính từng người) và `docs/demo/demo.mp4` (H.264, box cam là đeo balo, xanh lá là không).
 
-Lệnh tạo demo: `python src/app.py --video <thư mục video>/SanhGiangDuongMot.mp4 --balo 1 --start 300 --seconds 60`.
+Demo: `docs/demo/index.html`, `docs/demo/demo.mp4`. Đoạn demo là 05:00–06:00 của video ở **Sảnh giảng đường 1** (địa điểm test), truy vấn mặc định "người đeo balo". Kết quả: 116 ID được xác nhận, 75 ID có ảnh trọn người, 3 người đeo balo.
 
-Trong demo, ByteTrack tách một người thành nhiều ID khi người đó bị che hoặc đi ra khỏi khung, nên có 160 ID được xác nhận chỉ trong 60 giây. Xem mục 7.
+Lệnh tạo demo: `python src/app.py --video <thư mục video>/SanhGiangDuongMot.mp4 --balo 1 --start 300 --seconds 60`. Mở trang: `cd docs/demo && python -m http.server 8018`, rồi vào http://localhost:8018.
+
+Trong demo, ByteTrack vẫn tách một người thành nhiều ID khi người đó bị che hoặc đi ra khỏi khung, nên có 116 ID trong 60 giây; với cấu hình mặc định là 160 ID. Nhìn tay video thì có vài người đeo balo bị đếm là không balo, vì balo chỉ được thấy ở dưới 30% số frame. Tôi giữ nguyên tỉ lệ 30% vì không chỉnh tham số bằng cách nhìn video ở địa điểm test. Xem mục 7.
 
 ## 6. Thử nghiệm thêm (tuỳ chọn)
 

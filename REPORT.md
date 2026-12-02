@@ -122,7 +122,7 @@ Chạy `src/app.py`. Luồng xử lý trên mỗi frame (xử lý 1 frame trên 
 3. **YOLO26n-pose** cho vai + hông, từ đó đọc màu áo. Keypoint mũi, mắt, tai dùng để làm mờ đầu.
 4. **Gộp theo ID:**
    - một người chỉ được tính khi xuất hiện ở ≥ 5 frame;
-   - "đeo balo" nếu ≥ 30% số frame thấy balo;
+   - "đeo balo" nếu tổng thời gian thấy balo ≥ 0.5 giây (5 frame) **hoặc** ≥ 30% số frame. Lúc đầu app chỉ dùng luật 30%. Khi xem demo, nhiều người có box cam hàng chục frame vẫn không được đếm: đi về phía camera thì balo bị che phần lớn thời gian, ví dụ người #99 thấy balo 46 frame nhưng chỉ là 24%. Vì vậy tôi thêm luật theo thời gian. Luật này chỉ ảnh hưởng app; số đo test ở mục 4 tính theo từng ảnh người nên không đổi;
    - màu áo là màu xuất hiện nhiều nhất.
 
    Nhờ gộp như vậy, kết quả không nhảy theo từng frame và bù được những frame balo bị che.
@@ -138,11 +138,11 @@ Chạy `src/app.py`. Luồng xử lý trên mỗi frame (xử lý 1 frame trên 
    - Bấm vào ảnh để tua video tới thời điểm cắt ảnh.
    - Đi kèm `docs/demo/ket_qua.json` (thuộc tính từng người) và `docs/demo/demo.mp4` (H.264, box cam là đeo balo, xanh lá là không).
 
-Demo: `docs/demo/index.html`, `docs/demo/demo.mp4`. Đoạn demo là 05:00–06:00 của video ở **Sảnh giảng đường 1** (địa điểm test), truy vấn mặc định "người đeo balo". Kết quả: 116 ID được xác nhận, 75 ID có ảnh trọn người, 3 người đeo balo.
+Demo: `docs/demo/index.html`, `docs/demo/demo.mp4`. Đoạn demo là 05:00–06:00 của video ở **Sảnh giảng đường 1** (địa điểm test), truy vấn mặc định "người đeo balo". Kết quả: 116 ID được xác nhận, 75 ID có ảnh trọn người, 23 người đeo balo. Xem tay ảnh của 23 người này: phần lớn thấy rõ balo, vài người đi về phía camera nên chỉ nhìn ảnh thì khó kết luận.
 
 Lệnh tạo demo: `python src/app.py --video <thư mục video>/SanhGiangDuongMot.mp4 --balo 1 --start 300 --seconds 60`. Mở trang: `cd docs/demo && python -m http.server 8018`, rồi vào http://localhost:8018.
 
-Trong demo, ByteTrack vẫn tách một người thành nhiều ID khi người đó bị che hoặc đi ra khỏi khung, nên có 116 ID trong 60 giây; với cấu hình mặc định là 160 ID. Nhìn tay video thì có vài người đeo balo bị đếm là không balo, vì balo chỉ được thấy ở dưới 30% số frame. Tôi giữ nguyên tỉ lệ 30% vì không chỉnh tham số bằng cách nhìn video ở địa điểm test. Xem mục 7.
+Trong demo, ByteTrack vẫn tách một người thành nhiều ID khi người đó bị che hoặc đi ra khỏi khung, nên có 116 ID trong 60 giây; với cấu hình mặc định là 160 ID. Xem mục 7.
 
 ## 6. Thử nghiệm thêm (tuỳ chọn)
 

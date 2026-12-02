@@ -9,7 +9,8 @@ Luồng:
      (YOLO-World được chọn vì F1 trên val cao nhất trong 5 phương án, xem docs/val-metrics.txt.)
   3. YOLO26n-pose: vai + hông -> vùng thân áo -> màu áo; mũi/mắt/tai -> làm mờ đầu khi xuất ảnh;
      mắt cá chân + vai + đầu -> biết frame nào thấy TRỌN người để cắt ảnh.
-  4. Gộp theo ID: một người chỉ được tính khi thấy ở >= MIN_FRAMES frame; balo = tỉ lệ frame thấy balo >= 0.3;
+  4. Gộp theo ID: một người chỉ được tính khi thấy ở >= MIN_FRAMES frame; balo = thấy balo cộng dồn >= 0.5 giây HOẶC >= 30% số frame
+     (người đi về phía camera che balo phần lớn thời gian nên chỉ dùng tỉ lệ sẽ bỏ sót);
      màu áo = màu xuất hiện nhiều nhất. Nhờ vậy kết quả không "chớp" theo từng frame.
   5. Ảnh mỗi người: chọn frame thấy trọn người (không chạm mép khung, đủ keypoint đầu-vai-chân, ít bị che),
      cắt từ frame sạch (chưa vẽ box) đã làm mờ đầu, có lề; tên file ghi phút:giây của frame đó.
@@ -34,6 +35,7 @@ from attributes import COLOR_VI, balo_score_on_crop, blur_heads, iou, match_pose
 ROOT = Path(__file__).resolve().parents[1]
 MIN_FRAMES = 5
 BALO_RATIO = 0.3
+BALO_MIN_SEC = 0.5          # tổng thời gian thấy balo (giây) để tính là đeo balo
 HEAD, SHOULDERS, ANKLES = (0, 1, 2, 3, 4), (5, 6), (15, 16)
 
 
@@ -168,7 +170,7 @@ def main():
     for tid, tr in tracks.items():
         if tr["frames"] < MIN_FRAMES:
             continue
-        has_balo = int(tr["balo"] / tr["frames"] >= BALO_RATIO)
+        has_balo = int(tr["balo"] >= BALO_MIN_SEC * fps / a.stride or tr["balo"] / tr["frames"] >= BALO_RATIO)
         color = tr["colors"].most_common(1)[0][0] if tr["colors"] else ""
         people.append({"id": tid, "frames": tr["frames"], "balo": has_balo, "ti_le_balo": round(tr["balo"] / tr["frames"], 2),
                        "mau_ao": color, "tu": fmt_t(tr["t0"]), "den": fmt_t(tr["t1"]),

@@ -3,14 +3,14 @@
  "doan": "05:00–06:00",
  "truy_van": "người đeo balo",
  "so_nguoi_xac_nhan": 116,
- "so_nguoi_deo_balo": 3,
- "so_nguoi_khop": 3,
+ "so_nguoi_deo_balo": 23,
+ "so_nguoi_khop": 23,
  "nguong_balo": 0.17,
  "nguoi": [
   {
    "id": 1,
    "frames": 476,
-   "balo": 0,
+   "balo": 1,
    "ti_le_balo": 0.12,
    "mau_ao": "den",
    "tu": "05:00",
@@ -130,7 +130,7 @@
   {
    "id": 9,
    "frames": 44,
-   "balo": 0,
+   "balo": 1,
    "ti_le_balo": 0.16,
    "mau_ao": "den",
    "tu": "05:00",
@@ -145,7 +145,7 @@
   {
    "id": 10,
    "frames": 56,
-   "balo": 0,
+   "balo": 1,
    "ti_le_balo": 0.16,
    "mau_ao": "den",
    "tu": "05:00",
@@ -490,7 +490,7 @@
   {
    "id": 53,
    "frames": 82,
-   "balo": 0,
+   "balo": 1,
    "ti_le_balo": 0.06,
    "mau_ao": "xanh",
    "tu": "05:06",
@@ -520,7 +520,7 @@
   {
    "id": 56,
    "frames": 88,
-   "balo": 0,
+   "balo": 1,
    "ti_le_balo": 0.1,
    "mau_ao": "den",
    "tu": "05:06",
@@ -625,7 +625,7 @@
   {
    "id": 68,
    "frames": 89,
-   "balo": 0,
+   "balo": 1,
    "ti_le_balo": 0.06,
    "mau_ao": "den",
    "tu": "05:10",
@@ -700,7 +700,7 @@
   {
    "id": 73,
    "frames": 318,
-   "balo": 0,
+   "balo": 1,
    "ti_le_balo": 0.06,
    "mau_ao": "den",
    "tu": "05:11",
@@ -730,7 +730,7 @@
   {
    "id": 75,
    "frames": 280,
-   "balo": 0,
+   "balo": 1,
    "ti_le_balo": 0.2,
    "mau_ao": "den",
    "tu": "05:11",
@@ -745,7 +745,7 @@
   {
    "id": 76,
    "frames": 313,
-   "balo": 0,
+   "balo": 1,
    "ti_le_balo": 0.04,
    "mau_ao": "den",
    "tu": "05:13",
@@ -850,7 +850,7 @@
   {
    "id": 87,
    "frames": 230,
-   "balo": 0,
+   "balo": 1,
    "ti_le_balo": 0.03,
    "mau_ao": "den",
    "tu": "05:17",
@@ -865,7 +865,7 @@
   {
    "id": 88,
    "frames": 295,
-   "balo": 0,
+   "balo": 1,
    "ti_le_balo": 0.02,
    "mau_ao": "xam",
    "tu": "05:22",
@@ -985,7 +985,7 @@
   {
    "id": 99,
    "frames": 190,
-   "balo": 0,
+   "balo": 1,
    "ti_le_balo": 0.24,
    "mau_ao": "xam",
    "tu": "05:31",
@@ -1000,7 +1000,7 @@
   {
    "id": 100,
    "frames": 118,
-   "balo": 0,
+   "balo": 1,
    "ti_le_balo": 0.1,
    "mau_ao": "den",
    "tu": "05:31",
@@ -1030,7 +1030,7 @@
   {
    "id": 103,
    "frames": 122,
-   "balo": 0,
+   "balo": 1,
    "ti_le_balo": 0.1,
    "mau_ao": "den",
    "tu": "05:33",
@@ -1105,7 +1105,7 @@
   {
    "id": 115,
    "frames": 91,
-   "balo": 0,
+   "balo": 1,
    "ti_le_balo": 0.07,
    "mau_ao": "vang_nau",
    "tu": "05:36",
@@ -1180,7 +1180,7 @@
   {
    "id": 124,
    "frames": 180,
-   "balo": 0,
+   "balo": 1,
    "ti_le_balo": 0.11,
    "mau_ao": "xam",
    "tu": "05:38",
@@ -1255,7 +1255,7 @@
   {
    "id": 131,
    "frames": 49,
-   "balo": 0,
+   "balo": 1,
    "ti_le_balo": 0.12,
    "mau_ao": "xam",
    "tu": "05:41",
@@ -1300,7 +1300,7 @@
   {
    "id": 136,
    "frames": 157,
-   "balo": 0,
+   "balo": 1,
    "ti_le_balo": 0.08,
    "mau_ao": "den",
    "tu": "05:43",
@@ -1330,7 +1330,7 @@
   {
    "id": 140,
    "frames": 136,
-   "balo": 0,
+   "balo": 1,
    "ti_le_balo": 0.24,
    "mau_ao": "den",
    "tu": "05:44",
@@ -1630,7 +1630,7 @@
   {
    "id": 169,
    "frames": 44,
-   "balo": 0,
+   "balo": 1,
    "ti_le_balo": 0.14,
    "mau_ao": "den",
    "tu": "05:55",

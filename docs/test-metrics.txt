@@ -1,0 +1,12 @@
+Kết quả test: Recall đeo balo = 0.618 (precision = 0.850, F1 = 0.716, ngưỡng 0.17 chọn trên val)
+Tập: test · 122 người (nhãn viết tay của nhóm) · 55 người đeo balo
+Ngưỡng (F1 lớn nhất trên val): balo_det=0.03 · det_v1=0.02 · cls=0.13 · clip_probe=0.66 · world_zs=0.17
+
+phương án    precision  recall     f1 accuracy   TP  FP  FN  TN
+balo_det         0.622   0.509  0.560    0.639   28  17  27  50
+det_v1           0.629   0.400  0.489    0.623   22  13  33  54
+cls              0.413   0.473  0.441    0.459   26  37  29  30
+clip_probe       0.815   0.400  0.537    0.689   22   5  33  62
+world_zs         0.850   0.618  0.716    0.779   34   6  21  61
+
+Màu áo (YOLO26n-pose vai+hông -> vùng thân -> HSV, không train): accuracy = 0.636 trên 121 người có nhãn màu; tỉ lệ đủ keypoint thân = 1.000

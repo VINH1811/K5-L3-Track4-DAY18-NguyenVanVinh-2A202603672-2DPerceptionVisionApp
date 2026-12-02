@@ -1,0 +1,15 @@
+{
+ "train": {
+  "duong": 109,
+  "am": 218,
+  "bo_khong_box": 290,
+  "bo_nghi_ngo": 5,
+  "am_bo_de_can_bang": 1527
+ },
+ "val": {
+  "duong": 40,
+  "am": 449,
+  "bo_khong_box": 61,
+  "bo_nghi_ngo": 6
+ }
+}

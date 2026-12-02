@@ -1,0 +1,22 @@
+{
+ "val": {
+  "co_balo": {
+   "nguoi": 31,
+   "anh": 101
+  },
+  "khong_balo": {
+   "nguoi": 132,
+   "anh": 455
+  }
+ },
+ "train": {
+  "khong_balo": {
+   "nguoi": 422,
+   "anh": 1750
+  },
+  "co_balo": {
+   "nguoi": 97,
+   "anh": 399
+  }
+ }
+}

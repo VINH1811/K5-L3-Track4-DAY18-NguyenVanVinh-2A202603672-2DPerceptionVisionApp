@@ -1,0 +1,83 @@
+[
+ {
+  "loai": "bo_sot_balo",
+  "nguoi": "7133",
+  "diem_balo": 0.0,
+  "nhan_balo": 1,
+  "mau_nhan": "xám",
+  "mau_du_doan": "xám",
+  "anh": "docs/errors/00_bo_sot_balo_nguoi7133.jpg"
+ },
+ {
+  "loai": "bo_sot_balo",
+  "nguoi": "36355",
+  "diem_balo": 0.0,
+  "nhan_balo": 1,
+  "mau_nhan": "vàng/nâu/be",
+  "mau_du_doan": "đỏ/hồng",
+  "anh": "docs/errors/01_bo_sot_balo_nguoi36355.jpg"
+ },
+ {
+  "loai": "bo_sot_balo",
+  "nguoi": "36405",
+  "diem_balo": 0.0,
+  "nhan_balo": 1,
+  "mau_nhan": "đen",
+  "mau_du_doan": "vàng/nâu/be",
+  "anh": "docs/errors/02_bo_sot_balo_nguoi36405.jpg"
+ },
+ {
+  "loai": "bo_sot_balo",
+  "nguoi": "36463",
+  "diem_balo": 0.017,
+  "nhan_balo": 1,
+  "mau_nhan": "đen",
+  "mau_du_doan": "trắng",
+  "anh": "docs/errors/03_bo_sot_balo_nguoi36463.jpg"
+ },
+ {
+  "loai": "bao_nham_balo",
+  "nguoi": "7053",
+  "diem_balo": 0.856,
+  "nhan_balo": 0,
+  "mau_nhan": "đen",
+  "mau_du_doan": "vàng/nâu/be",
+  "anh": "docs/errors/04_bao_nham_balo_nguoi7053.jpg"
+ },
+ {
+  "loai": "bao_nham_balo",
+  "nguoi": "8380",
+  "diem_balo": 0.641,
+  "nhan_balo": 0,
+  "mau_nhan": "trắng",
+  "mau_du_doan": "xám",
+  "anh": "docs/errors/05_bao_nham_balo_nguoi8380.jpg"
+ },
+ {
+  "loai": "bao_nham_balo",
+  "nguoi": "7071",
+  "diem_balo": 0.326,
+  "nhan_balo": 0,
+  "mau_nhan": "đỏ/hồng",
+  "mau_du_doan": "trắng",
+  "anh": "docs/errors/06_bao_nham_balo_nguoi7071.jpg"
+ },
+ {
+  "loai": "sai_mau_ao",
+  "nguoi": "6726",
+  "diem_balo": 0.155,
+  "nhan_balo": 1,
+  "mau_nhan": "xám",
+  "mau_du_doan": "đen",
+  "anh": "docs/errors/07_sai_mau_ao_nguoi6726.jpg"
+ },
+ {
+  "loai": "sai_mau_ao",
+  "nguoi": "6748",
+  "diem_balo": 0.734,
+  "nhan_balo": 1,
+  "mau_nhan": "trắng",
+  "mau_du_doan": "đen",
+  "anh": "docs/errors/08_sai_mau_ao_nguoi6748.jpg"
+ }
+]

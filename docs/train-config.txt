@@ -1,0 +1,2 @@
+model=yolo26n.pt data=dataset/data.yaml epochs=80 imgsz=640 batch=16 device=0 seed=0 patience=25 fliplr=0.5 mosaic=1.0 close_mosaic=10
+run_dir=runs/yolo26n_nguoi_balo

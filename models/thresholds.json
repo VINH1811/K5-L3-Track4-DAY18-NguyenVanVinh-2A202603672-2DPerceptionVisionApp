@@ -1,0 +1,7 @@
+{
+ "balo_det": 0.03,
+ "det_v1": 0.02,
+ "cls": 0.13,
+ "clip_probe": 0.66,
+ "world_zs": 0.17
+}

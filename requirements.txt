@@ -1,0 +1,9 @@
+ultralytics==8.4.225
+torch==2.11.0
+torchvision==0.26.0
+opencv-python-headless
+numpy
+pillow
+lap==0.5.14
+imageio-ffmpeg==0.8.2
+clip @ git+https://github.com/ultralytics/CLIP.git

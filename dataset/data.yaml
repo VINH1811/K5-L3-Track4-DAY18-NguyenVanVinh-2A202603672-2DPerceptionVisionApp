@@ -1,0 +1,5 @@
+# không ghi path: Ultralytics lấy thư mục chứa file này làm gốc
+train: images/train
+val: images/val
+test: images/test
+names: {0: nguoi, 1: balo}

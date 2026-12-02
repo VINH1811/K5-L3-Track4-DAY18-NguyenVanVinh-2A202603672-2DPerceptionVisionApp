@@ -1,0 +1,2 @@
+model=yolo26n-cls.pt data=dataset/cls epochs=40 imgsz=224 batch=64 device=0 seed=0 patience=15 fliplr=0.5
+run_dir=runs/yolo26n_cls_balo

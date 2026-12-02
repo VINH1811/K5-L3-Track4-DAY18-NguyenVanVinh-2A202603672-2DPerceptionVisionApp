@@ -6,3 +6,17 @@ runs/
 .env
 dataset/labels/*.cache
 /yolo26n.pt
+
+# --- Day 18 · dữ liệu người thật và model tải về: giữ trên máy, không đưa lên repo public ---
+dataset/images/
+dataset/review/
+# nhãn .txt (không chứa ảnh) được commit để coach kiểm số lượng
+models/pretrained/
+*.mp4
+!docs/demo/*.mp4
+dataset/attr_crops/
+dataset/cls/
+dataset_balo/images/
+
+# trọng số CLIP do Ultralytics/YOLO-World tự tải về (338MB)
+weights/

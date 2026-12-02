@@ -1,0 +1,11 @@
+Tập: val · 163 người (nhãn viết tay của nhóm) · 31 người đeo balo
+Ngưỡng (F1 lớn nhất trên val): balo_det=0.03 · det_v1=0.02 · cls=0.13 · clip_probe=0.66 · world_zs=0.17
+
+phương án    precision  recall     f1 accuracy   TP  FP  FN  TN
+balo_det         0.317   0.419  0.361    0.718   13  28  18 104
+det_v1           0.304   0.226  0.259    0.755    7  16  24 116
+cls              0.340   0.581  0.429    0.706   18  35  13  97
+clip_probe       0.467   0.452  0.459    0.798   14  16  17 116
+world_zs         0.720   0.581  0.643    0.877   18   7  13 125
+
+Màu áo (YOLO26n-pose vai+hông -> vùng thân -> HSV, không train): accuracy = 0.561 trên 155 người có nhãn màu; tỉ lệ đủ keypoint thân = 0.951

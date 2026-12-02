@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TìmNgười · Lab Day 18</title>
+<style>
+:root{--bg:#0f1720;--panel:#16212d;--ink:#e8eef5;--mute:#93a4b8;--acc:#ff9f1c;--ok:#2ec27e;--bad:#e5534b;--line:#26364a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#05090d;color:var(--ink);font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.slide{position:absolute;width:1280px;height:720px;background:var(--bg);padding:56px 72px;display:none;flex-direction:column;gap:22px;transform-origin:center;border-radius:6px;overflow:hidden}
+.slide.on{display:flex}
+h1{font-size:54px;line-height:1.15;font-weight:700}
+h2{font-size:38px;font-weight:700}
+h2 small{font-size:20px;color:var(--mute);font-weight:400;margin-left:12px}
+p,li{font-size:23px;line-height:1.45}
+ul{padding-left:28px;display:flex;flex-direction:column;gap:10px}
+.mute{color:var(--mute)}
+.acc{color:var(--acc)}
+.ok{color:var(--ok)} .bad{color:var(--bad)}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 24px}
+.card h3{font-size:22px;margin-bottom:8px;color:var(--acc)}
+.card p,.card li{font-size:19px}
+.big{font-size:84px;font-weight:800;line-height:1}
+.kpi{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.kpi span{font-size:18px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:19px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mute);font-weight:600}
+tr.win td{color:var(--acc);font-weight:700}
+.flow{display:flex;align-items:stretch;gap:10px}
+.flow .step{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:17px;line-height:1.35}
+.flow .step b{display:block;color:var(--acc);font-size:18px;margin-bottom:4px}
+.flow .arr{align-self:center;color:var(--mute);font-size:28px}
+.bar{display:grid;grid-template-columns:150px 1fr 1fr;gap:6px 14px;align-items:center;font-size:18px}
+.bar .t{height:22px;background:#2b3c52;border-radius:4px;position:relative}
+.bar .t i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:#5b7da6}
+.bar .t.w i{background:var(--acc)}
+.bar .t em{position:absolute;right:6px;top:0;font-style:normal;font-size:15px;line-height:22px}
+.errs{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.errs figure{background:var(--panel);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.errs img{height:200px;width:100%;object-fit:contain;background:#000;border-radius:6px}
+.errs figcaption{font-size:14px;line-height:1.3;color:var(--mute)}
+.errs figcaption b{color:var(--ink)}
+video{width:100%;max-height:470px;border-radius:10px;background:#000}
+.tag{display:inline-block;font-size:15px;padding:3px 10px;border-radius:99px;background:#2b3c52;color:var(--ink);margin-right:6px}
+.foot{position:absolute;bottom:22px;left:72px;right:72px;display:flex;justify-content:space-between;font-size:15px;color:var(--mute)}
+.nav{position:fixed;bottom:14px;right:18px;font-size:14px;color:#6b7c90;font-family:monospace}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- 1 -->
+<section class="slide">
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:24px">
+    <span class="tag" style="width:max-content">Lab Day 18 · 2D Perception Vision App</span>
+    <h1>TìmNgười<br><span class="acc">Lọc người theo đặc điểm</span> trong video camera trường</h1>
+    <p class="mute">"Tìm người <b class="acc">đeo balo</b>, áo <b class="acc">đen</b>" → danh sách người khớp, thời điểm xuất hiện, ảnh (đã làm mờ đầu)</p>
+    <p style="margin-top:30px">Nguyễn Văn Vinh · 2A202603672</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <h2>Bài toán & người dùng</h2>
+  <div class="grid g2" style="flex:1">
+    <div class="card"><h3>Ai dùng, khi nào</h3>
+      <ul><li>Bảo vệ / phòng công tác sinh viên cần tìm lại một người trong video camera theo mô tả</li>
+      <li>Xem tay hàng giờ video rất lâu → app lọc trước, người xem chỉ kiểm lại vài người</li></ul></div>
+    <div class="card"><h3>Đầu vào → đầu ra</h3>
+      <ul><li>Vào: video + truy vấn <code>--balo 1 --ao den</code></li>
+      <li>Ra: người khớp, thời điểm, ảnh, video có box</li></ul></div>
+    <div class="card" style="grid-column:span 2"><h3>Mục tiêu đặt trước khi đo (trên địa điểm chưa thấy)</h3>
+      <p>Recall "đeo balo" ≥ <b class="acc">0.6</b> với precision ≥ <b class="acc">0.8</b>. Bỏ sót một phần vẫn chấp nhận được vì người dùng xem lại video; báo nhầm nhiều thì danh sách mất tác dụng lọc.</p></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <h2>Dữ liệu <small>từ đề tài NCKH của nhóm (4 người), chỉ dùng một phần nhỏ</small></h2>
+  <div class="grid g3">
+    <div class="card"><h3>Nguồn gốc</h3><p>9 video điện thoại quay ở 5 địa điểm trong trường, ảnh người đã cắt và <b>câu mô tả viết tay</b> cho từng người ("áo khoác đen, đeo balo xám…")</p></div>
+    <div class="card"><h3>Phần làm mới cho Day 18</h3><p>Lấy frame + nhãn nháp YOLO26x; nhãn balo / màu áo rút từ câu mô tả; dataset balo lọc bằng YOLO-World và nhãn tay</p></div>
+    <div class="card"><h3>Riêng tư</h3><p>Repo không chứa ảnh hay video gốc. Mọi ảnh xuất ra đều <b>làm mờ đầu</b> theo keypoint; video demo làm mờ thêm ngày giờ và địa chỉ</p></div>
+  </div>
+  <div class="card"><h3>Chia theo ĐỊA ĐIỂM, không rò rỉ</h3>
+    <table><tr><th>Tập</th><th>Địa điểm</th><th>Người có nhãn thuộc tính</th></tr>
+      <tr><td>train</td><td>Sân trường (3 video) + Sân canteen (3 video)</td><td>519 người · 97 đeo balo</td></tr>
+      <tr><td>val</td><td>Đường giảng viên + Sảnh giảng đường 2</td><td>163 người · 31 đeo balo</td></tr>
+      <tr><td>test</td><td>Sảnh giảng đường 1 <span class="mute">(chạy đúng 1 lần)</span></td><td>122 người · 55 đeo balo</td></tr></table></div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <h2>Pipeline của app <small>gắn với bài N18</small></h2>
+  <div class="flow">
+    <div class="step"><b>1 · Detection</b>YOLO26n tự train phát hiện người<br><span class="mute">dense detection, IoU, NMS</span></div><div class="arr">→</div>
+    <div class="step"><b>2 · Tracking</b>ByteTrack gán ID cho từng người qua các frame</div><div class="arr">→</div>
+    <div class="step"><b>3 · Balo</b>Cắt ảnh từng người → YOLO-World "backpack"<br><span class="mute">open-vocabulary, CLIP</span></div><div class="arr">→</div>
+    <div class="step"><b>4 · Màu áo</b>YOLO26n-pose: vai + hông → vùng thân → HSV<br><span class="mute">keypoint</span></div><div class="arr">→</div>
+    <div class="step"><b>5 · Gộp & lọc</b>≥ 3 frame; balo nếu ≥ 30% frame; màu đa số → khớp truy vấn</div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>Auto-label + người soát</h3><p>YOLO26x gán nhãn nháp cho frame; YOLO-World cho vị trí box balo, chỉ giữ khi <b>khớp nhãn tay</b> và balo nằm giữa người</p></div>
+    <div class="card"><h3>Riêng tư bằng keypoint</h3><p>Keypoint mũi, mắt, tai → làm mờ vùng đầu trước khi xuất bất kỳ ảnh hay video nào</p></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <h2>Train trên GPU <small>NVIDIA A30 · seed 0 · best.pt chọn theo val</small></h2>
+  <table>
+    <tr><th>Model</th><th>Bài toán</th><th>Kết quả trên val</th><th>Thời gian</th></tr>
+    <tr class="win"><td>YOLO26n → final.pt</td><td>phát hiện người trên cả frame</td><td>mAP50 người = 0.912</td><td>3.5 phút</td></tr>
+    <tr><td>YOLO26n → balo_det.pt</td><td>phát hiện balo trên ảnh người</td><td>mAP50 = 0.375</td><td>11.2 phút</td></tr>
+    <tr><td>YOLO26n-cls</td><td>co_balo / khong_balo</td><td>F1 theo người 0.429</td><td>3.4 phút</td></tr>
+    <tr><td>CLIP ViT-B/32 + linear probe</td><td>co_balo / khong_balo</td><td>F1 theo người 0.459</td><td>&lt; 1 phút</td></tr>
+  </table>
+  <div class="card"><h3>Hai bài học khi làm dataset balo</h3>
+    <ul><li>Người <b>quay mặt về camera</b>: câu mô tả ghi "balo" nhưng ảnh không thấy balo → bỏ 290 ảnh như vậy khỏi tập dương</li>
+    <li>Âm : dương = <span class="bad">16 : 1</span> → model chỉ học "không có balo" (mAP50 ≈ 0.01). Cân bằng còn <span class="ok">2 : 1</span> → mAP50 lên 0.375</li></ul></div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <h2>So sánh 5 cách chấm "đeo balo" <small>ngưỡng chọn trên val, đo test 1 lần</small></h2>
+  <div class="bar">
+    <span></span><span class="mute">F1 val</span><span class="mute">F1 test</span>
+    <span>det_v1</span><div class="t"><i style="width:25.9%"></i><em>0.259</em></div><div class="t"><i style="width:48.9%"></i><em>0.489</em></div>
+    <span>cls</span><div class="t"><i style="width:42.9%"></i><em>0.429</em></div><div class="t"><i style="width:44.1%"></i><em>0.441</em></div>
+    <span>clip_probe</span><div class="t"><i style="width:45.9%"></i><em>0.459</em></div><div class="t"><i style="width:53.7%"></i><em>0.537</em></div>
+    <span>balo_det</span><div class="t"><i style="width:36.1%"></i><em>0.361</em></div><div class="t"><i style="width:56%"></i><em>0.560</em></div>
+    <span class="acc"><b>world_zs</b></span><div class="t w"><i style="width:64.3%"></i><em>0.643</em></div><div class="t w"><i style="width:71.6%"></i><em>0.716</em></div>
+  </div>
+  <div class="card"><h3>Chọn YOLO-World zero-shot vì F1 cao nhất trên VAL</h3>
+    <p>Chỉ có khoảng 100 người đeo balo để train nên các mô hình tự train đều thua mô hình open-vocabulary đã học trên dữ liệu rất lớn. Phần tự train vẫn dùng thật ở bước <b>phát hiện người</b> (mAP50 0.91).</p></div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <h2>Kết quả test <small>Sảnh giảng đường 1 · 122 người · 55 đeo balo · ngưỡng 0.17</small></h2>
+  <div class="grid g3" style="margin-top:10px">
+    <div class="card kpi"><span>Recall đeo balo</span><div class="big acc">0.618</div><span>mục tiêu ≥ 0.6 · đạt</span></div>
+    <div class="card kpi"><span>Precision đeo balo</span><div class="big ok">0.850</div><span>mục tiêu ≥ 0.8 · đạt</span></div>
+    <div class="card kpi"><span>Accuracy màu áo</span><div class="big">0.636</div><span>6 nhóm màu · không train</span></div>
+  </div>
+  <div class="card"><p>TP 34 · FP 6 · FN 21 · TN 61 · F1 0.716. Bỏ sót nhiều hơn báo nhầm: phần lớn lỗi bỏ sót là người quay mặt về camera nên balo bị che.</p>
+    <p class="mute" style="font-size:18px;margin-top:8px">Log: docs/test-metrics.txt · docs/test-predictions.csv · docs/errors.json</p></div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <h2>Lỗi thật trên test <small>ảnh đã làm mờ đầu</small></h2>
+  <div class="errs">
+    <figure><img src="errors/00_bo_sot_balo_nguoi7133.jpg" alt=""><figcaption><b class="bad">Bỏ sót</b> · quay mặt về camera, áo khoác dài che balo</figcaption></figure>
+    <figure><img src="errors/02_bo_sot_balo_nguoi36405.jpg" alt=""><figcaption><b class="bad">Bỏ sót</b> · ảnh tối, balo tối lẫn vào thân</figcaption></figure>
+    <figure><img src="errors/04_bao_nham_balo_nguoi7053.jpg" alt=""><figcaption><b class="ok">Model đúng, nhãn sai</b> · balo cam rõ, câu mô tả không nhắc</figcaption></figure>
+    <figure><img src="errors/06_bao_nham_balo_nguoi7071.jpg" alt=""><figcaption><b class="bad">Báo nhầm</b> · túi tote đeo vai bị tính là balo</figcaption></figure>
+    <figure><img src="errors/07_sai_mau_ao_nguoi6726.jpg" alt=""><figcaption><b class="bad">Sai màu áo</b> · balo đen che lưng, đọc ra màu balo</figcaption></figure>
+  </div>
+  <p class="mute">Gộp kết quả theo ID qua nhiều frame giúp bù lỗi góc nhìn: người đó có thể quay lưng ở frame khác.</p>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <h2>Demo <small>Sảnh giảng đường 1 (địa điểm test) · 05:00–06:00 · truy vấn --balo 1</small></h2>
+  <video src="demo/demo.mp4" controls muted preload="metadata"></video>
+  <p class="mute" style="font-size:19px">Box cam = đeo balo · xanh lá = không · nhãn = ID, balo, màu áo. Kết quả: 4 người đeo balo · trang kết quả: docs/demo/index.html</p>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <h2>Hạn chế & bước tiếp</h2>
+  <div class="grid g2" style="flex:1">
+    <div class="card"><h3>App sẽ hỏng ở đâu</h3>
+      <ul><li>Người quay mặt về camera, ban đêm, người ở xa</li>
+      <li>Túi xách, túi tote bị nhầm là balo</li>
+      <li>Áo khoác ngoài, balo che lưng → sai màu áo</li>
+      <li>ByteTrack tách ID: 160 ID trong 60 giây</li>
+      <li>Nhãn từ câu mô tả có nhiễu</li></ul></div>
+    <div class="card"><h3>Nếu có thêm một tuần</h3>
+      <ul><li>Gán lại nhãn balo bằng tay cho tập test</li>
+      <li>Thêm prompt âm "handbag", "tote bag", chọn trên val</li>
+      <li>Thêm khoảng 500 ảnh dương có người soát → train lại balo_det</li>
+      <li>BoT-SORT + ReID để giảm tách ID</li>
+      <li>CLIP zero-shot cho màu áo, so với HSV trên val</li></ul></div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px">
+    <h1>Cảm ơn thầy cô và các bạn</h1>
+    <p class="mute">Hỏi đáp</p>
+    <p style="font-size:20px">Báo cáo: REPORT.md · Code: src/ · Log: docs/</p>
+  </div>
+</section>
+
+</div>
+<div class="nav" id="nav"></div>
+<script>
+const S=[...document.querySelectorAll('.slide')];let i=0;
+const nav=document.getElementById('nav');
+S.forEach((s,k)=>{const f=document.createElement('div');f.className='foot';f.innerHTML='<span>TìmNgười · Lab Day 18</span><span>'+(k+1)+' / '+S.length+'</span>';if(k)s.appendChild(f)});
+function fit(){const sc=Math.min(innerWidth/1280,innerHeight/720)*0.98;S.forEach(s=>s.style.transform='scale('+sc+')')}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>s.classList.toggle('on',k===i));nav.textContent=(i+1)+' / '+S.length+' · ← → hoặc click · F: toàn màn hình';try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}else if(['ArrowLeft','PageUp'].includes(e.key))show(i-1);else if(e.key==='Home')show(0);else if(e.key==='End')show(S.length-1);else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
+addEventListener('click',e=>{if(e.target.closest('video'))return;show(e.clientX>innerWidth/3?i+1:i-1)});
+addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
